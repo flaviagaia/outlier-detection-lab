@@ -199,6 +199,16 @@ Dispersão de `trip_distance` vs `total_amount` com destaque para anomalias do `
 
 ![Isolation Forest scatter](./assets/isolation_forest_scatter.png)
 
+Boxplots das variáveis centrais do laboratório:
+
+![Boxplots key variables](./assets/boxplots_key_variables.png)
+
+Leitura rápida dos boxplots:
+
+- `trip_distance`, `trip_duration_minutes` e `total_amount` exibem caudas longas;
+- `tip_pct` mostra forte assimetria com poucos valores muito altos;
+- esse tipo de visual ajuda a justificar por que métodos robustos e multivariados são importantes além de regras simples.
+
 ## Interpretação dos exemplos extremos
 
 Entre os exemplos mais extremos encontrados, apareceram casos como:
@@ -453,6 +463,16 @@ Outlier counts by method:
 Scatter of `trip_distance` vs `total_amount`, highlighting `Isolation Forest` anomalies:
 
 ![Isolation Forest scatter](./assets/isolation_forest_scatter.png)
+
+Boxplots for the key variables used in the lab:
+
+![Boxplots key variables](./assets/boxplots_key_variables.png)
+
+Quick reading of the boxplots:
+
+- `trip_distance`, `trip_duration_minutes`, and `total_amount` show long tails;
+- `tip_pct` is strongly skewed with a small number of very high values;
+- visuals like this help justify why robust and multivariate methods matter beyond simple threshold rules.
 
 ## Interpreting the extreme examples
 

@@ -23,6 +23,7 @@ ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 SUMMARY_PATH = ARTIFACTS_DIR / "outlier_summary.json"
 COUNTS_PLOT_PATH = ARTIFACTS_DIR / "outlier_counts.png"
 SCATTER_PLOT_PATH = ARTIFACTS_DIR / "isolation_forest_scatter.png"
+BOXPLOT_PATH = ARTIFACTS_DIR / "boxplots_key_variables.png"
 OUTLIER_SAMPLE_PATH = ARTIFACTS_DIR / "top_outlier_examples.csv"
 
 NUMERIC_COLUMNS = [
@@ -146,5 +147,23 @@ def run_outlier_analysis(random_state: int = 42) -> dict:
     plt.tight_layout()
     plt.savefig(SCATTER_PLOT_PATH, dpi=170)
     plt.close()
+
+    boxplot_columns = [
+        "trip_distance",
+        "trip_duration_minutes",
+        "total_amount",
+        "speed_mph",
+        "tip_pct",
+    ]
+    boxplot_sample = frame[boxplot_columns].sample(n=min(25_000, len(frame)), random_state=random_state)
+    fig, axes = plt.subplots(1, len(boxplot_columns), figsize=(18, 5))
+    for axis, column in zip(axes, boxplot_columns):
+        axis.boxplot(boxplot_sample[column], vert=True, patch_artist=True, boxprops={"facecolor": "#93c5fd"})
+        axis.set_title(column)
+        axis.grid(alpha=0.15)
+    fig.suptitle("Boxplots of key variables for outlier analysis")
+    fig.tight_layout()
+    fig.savefig(BOXPLOT_PATH, dpi=170)
+    plt.close(fig)
 
     return summary
