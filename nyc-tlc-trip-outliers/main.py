@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from src.data_pipeline import PROCESSED_DATA_PATH, RAW_DATA_PATH, SOURCE_FILE_URL, build_analysis_dataset
 from src.outlier_analysis import (
+    BOXPLOT_PATH,
     COUNTS_PLOT_PATH,
     OUTLIER_SAMPLE_PATH,
     SCATTER_PLOT_PATH,
@@ -29,6 +30,7 @@ def main() -> None:
     print(f"Summary saved to: {SUMMARY_PATH}")
     print(f"Counts plot saved to: {COUNTS_PLOT_PATH}")
     print(f"Scatter plot saved to: {SCATTER_PLOT_PATH}")
+    print(f"Boxplot saved to: {BOXPLOT_PATH}")
     print(f"Outlier sample saved to: {OUTLIER_SAMPLE_PATH}")
 
 
