@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+nyc-tlc-trip-outliers/data/yellow_tripdata_2024-01.parquet
+nyc-tlc-trip-outliers/data/nyc_tlc_outlier_sample.parquet
+nyc-tlc-trip-outliers/artifacts/
